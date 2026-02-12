@@ -1,8 +1,13 @@
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from dotenv import load_dotenv
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+CHROMA_PATH = BASE_DIR / "chroma_db"
 
 load_dotenv()
+
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
@@ -11,7 +16,7 @@ embeddings = HuggingFaceEmbeddings(
 db=Chroma(
         collection_name="yt_transcripts",
         embedding_function=embeddings,
-        persist_directory="chroma_db"
+        persist_directory=str(CHROMA_PATH),
 
 )
 def get_db():
@@ -27,3 +32,5 @@ def video_exists(video_id):
     )
 
     return len(results["ids"]) > 0
+
+

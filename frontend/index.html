@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Chatbot - AI-Powered Video QA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🤖 YT Chatbot</h1>
+                <p class="tagline">Ask questions about your YouTube videos</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Video Ingestion -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>📹 Add Video</h2>
+                    <p class="section-info">Ingest a YouTube video to your knowledge base</p>
+                    
+                    <div class="form-group">
+                        <label for="videoId">YouTube URL:</label>
+                        <input 
+                            type="text" 
+                            id="videoId" 
+                            placeholder="e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                            class="input-field"
+                        >
+                        <small class="hint">Paste the full YouTube URL or short link (youtu.be/...)</small>
+                    </div>
+                    
+                    <button id="ingestBtn" class="btn btn-primary">
+                        <span class="btn-icon">⬆️</span> Ingest Video
+                    </button>
+                    
+                    <div id="ingestStatus" class="status-message"></div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="sidebar-section stats-section">
+                    <h3>📊 Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Status:</span>
+                        <span class="stat-value">Ready</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Main Section - Chat -->
+            <main class="chat-section">
+                <div class="chat-container">
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="message system-message">
+                            <div class="message-content">
+                                <p>👋 Welcome to YT Chatbot! Ingest a video first, then ask questions about it.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-wrapper">
+                        <form id="chatForm" class="chat-form">
+                            <div class="input-container">
+                                <input 
+                                    type="text" 
+                                    id="questionInput" 
+                                    placeholder="Ask a question about the video..."
+                                    class="chat-input"
+                                    autocomplete="off"
+                                >
+                                <button type="submit" class="btn btn-send" id="sendBtn">
+                                    <span class="send-icon">➤</span>
+                                </button>
+                            </div>
+                        </form>
+                        <small class="input-hint">Press Enter or click Send</small>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by FastAPI, LangChain & AI | Made with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loadingIndicator" class="loading-indicator hidden">
+        <div class="spinner"></div>
+        <p>Thinking...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

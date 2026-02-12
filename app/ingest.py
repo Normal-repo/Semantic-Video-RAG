@@ -1,6 +1,6 @@
 from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from db import get_db
+from .db import get_db
 
 
 def get_transcript(video_id):

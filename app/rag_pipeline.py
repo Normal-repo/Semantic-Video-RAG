@@ -1,8 +1,8 @@
-from retriever import get_retriever
-from ingest import ingest 
-from db import video_exists
-from prompts import prompt
-from llm import get_model
+from .retriever import get_retriever
+from .ingest import ingest 
+from .db import video_exists
+from .prompts import prompt
+from .llm import get_model
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
@@ -10,6 +10,7 @@ from langchain_core.runnables import RunnablePassthrough
 model=get_model()
 retriever=get_retriever()
 
+    
 def add_video_to_db(video_id):
 
     if video_exists(video_id):
