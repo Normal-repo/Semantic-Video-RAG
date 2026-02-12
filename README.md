@@ -12,11 +12,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-2. Add your OpenAI API key to a `.env` file at the project root:
+2. Add your LLM API key to a `.env` file at the project root:
 
-```
-OPENAI_API_KEY=your_api_key_here
-```
+
 
 3. Ingest data (if needed):
 
